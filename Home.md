@@ -76,6 +76,31 @@ CREATE TABLE app.messages (
   sources JSONB,
   created_at TIMESTAMPTZ DEFAULT now()
 );
+
+-- documents
+create table rag.documents (
+    id uuid primary key default uuid_generate_v4(),
+    
+    content text not null,
+    
+    -- Ajusta la dimensión según el modelo (ej: 1536 para text-embedding-3-small)
+    embedding vector(1536) not null,
+    
+    source text,
+    chunk_index int,
+    
+    metadata jsonb,
+    
+    embedding_model text default 'text-embedding-3-small',
+    version int default 1,
+    
+    created_at timestamp with time zone default now()
+);
+
+create index documents_embedding_idx
+on rag.documents
+using ivfflat (embedding vector_cosine_ops)
+with (lists = 100);
 ```
 
 
