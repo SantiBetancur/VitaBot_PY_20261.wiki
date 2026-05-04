@@ -16,7 +16,7 @@ La aplicacion resuelve el problema de consultar rapidamente documentacion de Zoh
 ## Componentes principales
 
 - `Frontend (Slate)`: interfaz de chat para que el usuario envie mensajes y reciba respuestas.
-- `functions/vitabot_endpoint_function`: app serverless principal que recibe mensajes, busca contexto semantico y genera la respuesta final.
+- `functions/vitabot_endpoint_function`: [App serverless principal que recibe mensajes, busca contexto semantico y genera la respuesta final.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Vitabot_Endpoint_Function)
 - `functions/fn_sessions_management`: [App serverless de soporte para usuarios, sesiones y mensajes en base de datos.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Funci%C3%B3n-de-Manejo-de-Sesiones)
 - `UploadDocumentation`: proceso offline que ingiere PDFs, crea chunks, genera embeddings y los inserta en `rag.documents`.
 
