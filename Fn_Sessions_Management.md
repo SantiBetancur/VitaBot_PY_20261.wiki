@@ -1,51 +1,55 @@
-# Functions App - fn_sessions_management
+# Functions App - fn_ingest_knowledge 
 
 ## Que es
 
-`fn_sessions_management` es la app de funciones encargada de la capa de persistencia conversacional. Su responsabilidad es administrar datos de identidad y conversacion en la base de datos, de forma consistente y reutilizable para el resto del sistema.
+`fn_ingest_knowledge` permite a usuarios autenticados desde el frontend cargar conocimiento directamente a la base RAG sin necesidad de ejecutar scripts locales. Complementa a UploadDocumentation para el ciclo de vida dinámico de la base de conocimiento.
 
 ## Objetivo
 
-Centralizar las operaciones CRUD de:
+Exponer endpoints HTTP para ingestar nuevas fuentes de conocimiento en tiempo real:
 
-- Usuarios (`app.users`)
-- Sesiones (`app.sessions`)
-- Mensajes (`app.messages`)
+- Documentos (`PDF`, `DOCX`, `XLSX`)
+- Funciones Deluge (código fuente)
+- Páginas web (URL)
 
-De esta manera, la app principal (`vitabot_endpoint_function`) no mezcla logica de IA con detalles de acceso a datos.
+De esta manera, la base RAG puede actualizarse desde el frontend sin intervención del desarrollador.
+
 
 ## Responsabilidades clave
 
-- Resolver usuario por `external_id` y crearlo si no existe.
-- Crear y validar sesiones por usuario.
-- Guardar pares de mensajes (usuario/asistente).
-- Consultar historial por sesion o por usuario.
-- Actualizar `last_activity` de la sesion.
-- Eliminar sesiones cuando sea necesario.
+- Recibir y procesar archivos o contenido enviado desde el frontend.
+- Extraer texto según el tipo de fuente (PDF, DOCX, XLSX, HTML, Deluge).
+- Limpiar contenido scrapeado con GPT-4o-mini cuando la fuente es una URL.
+- Dividir el texto en chunks, generar embeddings vía OpenAI e insertar en `rag.documents`.
+- Asignar el `source` correcto para que `vitabot_endpoint_function` pueda reconstruir el contexto adecuado.
 
-## Contrato de respuestas
+## Endpoints expuestos
 
-Esta app utiliza un formato de respuesta uniforme para todas sus operaciones:
+- `POST /upload/document`: Carga un archivo PDF, DOCX o XLSX.
+- `POST /upload/function`: Carga una función Deluge con nombre y contenido.
+- `POST /upload/URL`: Descarga una página web, la limpia y la inserta.
 
-- `success`: indica exito o fallo.
-- `code`: codigo semantico tipo HTTP (200, 201, 400, 404, 500).
-- `data` o `message`: resultado exitoso.
-- `error`: detalle en caso de fallo.
 
-Ese contrato simplifica la integracion con `vitabot_endpoint_function`.
+## Formato de respuestas
 
-## Como encaja en la arquitectura
+- `Success`: Indica éxito o fallo.
+- `Inserted chunks`: Número de chunks insertados.
+- `Source`: Identificador de la fuente insertada.
+- `Error`: Detalle en caso de fallo.
 
-`fn_sessions_management` actua como "backend de estado conversacional". No decide respuestas de IA ni realiza RAG; su rol es mantener integridad y trazabilidad de la conversacion.
+
+## Cómo encaja en la arquitectura del proyecto
+
+`fn_ingest_knowledge` actúa como la puerta de entrada dinámica a la base de conocimiento. No genera respuestas de IA ni gestiona sesiones; su rol es mantener la base RAG actualizada y bien estructurada.
 
 En resumen:
 
-- `vitabot_endpoint_function` decide y genera la respuesta.
-- `fn_sessions_management` guarda y recupera el estado de usuario/sesion/mensajes.
+- `vitabot_endpoint_function` consulta y usa el conocimiento para generar respuestas.
+- `fn_ingest_knowledge` es quien alimenta y actualiza ese conocimiento.
 
 ## Beneficios
 
-- Separacion clara de responsabilidades.
-- Menor acoplamiento entre IA y persistencia.
-- Mantenimiento mas simple y pruebas mas directas sobre la capa de datos.
-- Facilita evolucion del modelo conversacional sin romper almacenamiento.
+- Ingesta de conocimiento sin depender de scripts locales ni acceso al repositorio.
+- Soporte para múltiples formatos desde una sola función.
+- Módulo uploader autocontenido: desplegable sin dependencias externas.
+- Separación clara entre la capa de conocimiento y la capa de conversación.
