@@ -8,9 +8,9 @@
 
 Exponer endpoints HTTP para ingestar nuevas fuentes de conocimiento en tiempo real:
 
-- Documentos (`PDF`, `DOCX`, `XLSX`)
-- Funciones Deluge (código fuente)
-- Páginas web (URL)
+- Documentos (`PDF`, `DOCX`, `XLSX`).
+- Funciones Deluge (código fuente).
+- Páginas web (URL).
 
 De esta manera, la base RAG puede actualizarse desde el frontend sin intervención del desarrollador.
 
