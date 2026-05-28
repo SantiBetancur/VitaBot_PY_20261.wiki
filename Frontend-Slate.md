@@ -66,7 +66,7 @@ Si el proyecto usa Vite u otro bundler, adaptar el prefijo de variable (`VITE_..
 ## Despliegue
 
 - Puede desplegarse como sitio estático.
-- URL producción: `https://vitabot-wlgzsbsk.onslate.com`.
+- URL producción: `https://vitabotclientapp-nkescpcn.onslate.com`.
 - Verificar que el dominio de frontend esté permitido por CORS en el backend.
 - Versionar variables de entorno por ambiente (dev, staging, prod).
 
