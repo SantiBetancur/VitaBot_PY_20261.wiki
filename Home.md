@@ -19,16 +19,20 @@ La aplicacion resuelve el problema de consultar rapidamente documentacion de Zoh
 - `functions/vitabot_endpoint_function`: [App serverless principal que recibe mensajes, busca contexto semantico y genera la respuesta final.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Vitabot_Endpoint_Function)
 - `functions/fn_sessions_management`: [App serverless de soporte para usuarios, sesiones y mensajes en base de datos.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Funci%C3%B3n-de-Manejo-de-Sesiones)
 - `UploadDocumentation`: [Proceso offline que ingiere PDFs, crea chunks, genera embeddings y los inserta en `rag.documents`.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Carga-de-Documentaci%C3%B3n)
+-Para la versión final del producto la lógica de la función fn_sessions_management se mezclo con la de vitabot_endpoint_function y en el mvp final toda esta lógica queda en la función vitabot_endpoint_function
 
 ## Como trabaja el sistema (flujo alto nivel)
 
 1. El usuario envia un mensaje desde el frontend.
-2. `vitabot_endpoint_function` valida la peticion y determina si hay usuario autenticado.
-3. Se obtiene embedding del mensaje y se buscan documentos similares en `rag.documents`.
-4. Si hay contexto relevante, se construye prompt con fuentes y se consulta Claude.
-5. Si no hay contexto pero la pregunta es de memoria, responde con historial.
-6. Si no hay evidencia suficiente, devuelve una respuesta controlada indicando falta de informacion.
-7. Cuando hay usuario autenticado, se persisten mensajes y actividad de sesion via `fn_sessions_management`.
+2. La aplicación empaqueta ese mensaje junto con el historial de la conversación y lo manda al servidor.
+3. El servidor recibe todo y coordina los pasos que siguen.
+4. Se verifica si el usuario está registrado. Si lo está, el sistema lo reconoce y recupera o crea su perfil interno. 
+5. Se recupera el historial de conversación.
+6. El mensaje del usuario se convierte en un formato que permite buscarlo semánticamente, y se consulta la base de conocimiento para encontrar los     documentos más relevantes.
+7. Si el contenido más relevante proviene de una función específica, el sistema reconstruye esa función completa para tener todo el contexto.
+8. Con ese contexto en mano, se arma el prompt y se le pide a Claude que genere una respuesta.
+9. Si el usuario está autenticado, el intercambio queda guardado en la base de datos y se actualiza la sesión.
+10. El frontend recibe la respuesta junto con las fuentes utilizadas y la muestra al usuario.
 
 ## Tecnologias usadas
 
@@ -38,6 +42,8 @@ La aplicacion resuelve el problema de consultar rapidamente documentacion de Zoh
 - Base de datos: Supabase/PostgreSQL
 - Frontend: Slate (chat UI)
 - Ingestion offline: Python
+- Python - tiktoken - pypdf - PyMuPDF - tesseract: Extracción y chunking de PDFs.
+- pgvector RPC: Búsqueda semántica server-side
 
 ## Resultado funcional
 
@@ -78,29 +84,44 @@ CREATE TABLE app.messages (
 );
 
 -- documents
-create table rag.documents (
-    id uuid primary key default uuid_generate_v4(),
-    
-    content text not null,
-    
-    -- Ajusta la dimensión según el modelo (ej: 1536 para text-embedding-3-small)
-    embedding vector(1536) not null,
-    
-    source text,
-    chunk_index int,
-    
-    metadata jsonb,
-    
-    embedding_model text default 'text-embedding-3-small',
-    version int default 1,
-    
-    created_at timestamp with time zone default now()
+CREATE TABLE rag.documents (
+  id UUID PRIMARY KEY DEFAULT uuid_generate_v4(),
+  content TEXT NOT NULL,
+  embedding VECTOR(1536) NOT NULL,   -- text-embedding-3-small
+source TEXT,                       -- ej: deluge/guide.pdf | functions/fn.deluge | url/...
+  chunk_index INT,
+  metadata JSONB,                    -- product, file_name, page_start/end, section_title, etc.
+  embedding_model TEXT DEFAULT 'text-embedding-3-small',
+  version INT DEFAULT 1,
+  created_at TIMESTAMPTZ DEFAULT now()
 );
 
-create index documents_embedding_idx
-on rag.documents
-using ivfflat (embedding vector_cosine_ops)
-with (lists = 100);
+-- Índice IVFFlat para búsqueda aproximada por coseno
+CREATE INDEX documents_embedding_idx ON rag.documents
+USING ivfflat (embedding vector_cosine_ops) WITH (lists = 100);
+
+-- Función RPC usada por el backend para búsqueda semántica
+-- (debe existir en Supabase antes del primer despliegue)
+CREATE OR REPLACE FUNCTION rag.match_documents(
+  query_embedding VECTOR(1536),
+  match_threshold FLOAT,
+  match_count INT
+) RETURNS TABLE(id UUID, content TEXT, source TEXT, similarity FLOAT)
+LANGUAGE SQL STABLE AS $$
+  SELECT id, content, source,
+         1 - (embedding <=> query_embedding) AS similarity
+  FROM rag.documents
+  WHERE 1 - (embedding <=> query_embedding) > match_threshold
+  ORDER BY similarity DESC
+  LIMIT match_count;
+$$;
+
 ```
+
+
+
+
+
+
 
 
