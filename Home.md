@@ -20,7 +20,7 @@ La aplicacion resuelve el problema de consultar rapidamente documentacion de Zoh
 - `functions/fn_sessions_management`: [App serverless de soporte para usuarios, sesiones y mensajes en base de datos.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Funci%C3%B3n-de-Manejo-de-Sesiones)
 - `UploadDocumentation`: [Proceso offline que ingiere PDFs, crea chunks, genera embeddings y los inserta en `rag.documents`.](https://github.com/SantiBetancur/VitaBot_PY_20261/wiki/Carga-de-Documentaci%C3%B3n)
 
--Para la versión final del producto la lógica de la función fn_sessions_management se mezclo con la de vitabot_endpoint_function y en el mvp final toda esta lógica queda en la función vitabot_endpoint_function
+-Para la versión final del producto la lógica de la función fn_sessions_management se mezclo con la de vitabot_endpoint_function y en el mvp final toda esta lógica queda en la función vitabot_endpoint_function.
 
 ## Como trabaja el sistema (flujo alto nivel)
 
