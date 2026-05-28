@@ -53,6 +53,11 @@ Salidas:
 - `uploader/db.py`: inserción y operaciones DB.
 - `uploader/reporting.py`: exportación de reporte de chunks.
 - `test.py`: diagnóstico de conexión a DB.
+- `uploader/config.py`: Lee todas las variables del entorno, valida rangos y resuelve rutas absolutas. 
+- `uploader/tokenizer.py`: TokenCounter - usa tiktoken (cl100k_base) si está disponible, fallback a regex. 
+- `uploader/models.py`: Dataclasses inmutables.
+- `uploader/utils.py`: Normalización de rutas.
+
 
 ## Modos de ejecución
 
@@ -80,6 +85,7 @@ python run_upload.py --max-files 1
 Variables críticas:
 
 - `DATABASE_URL`: conexión a Postgres/Supabase.
+- `CLAUDE_API_KEY`:  El backend  llama a Claude y genera las respuestas del chatbot. 
 - `OPENAI_API_KEY`: clave para embeddings.
 - `UPLOAD_OCR_LANG`, `TESSERACT_CMD`, `UPLOAD_OCR_ZOOM`: ajustes OCR.
 - Variables de chunking/tokens según configuración del proyecto.
