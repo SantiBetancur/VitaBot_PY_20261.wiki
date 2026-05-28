@@ -84,10 +84,10 @@ python run_upload.py --max-files 1
 
 Variables críticas:
 
-- `DATABASE_URL`: conexión a Postgres/Supabase.
-- `CLAUDE_API_KEY`:  El backend  llama a Claude y genera las respuestas del chatbot. 
-- `OPENAI_API_KEY`: clave para embeddings.
-- `UPLOAD_OCR_LANG`, `TESSERACT_CMD`, `UPLOAD_OCR_ZOOM`: ajustes OCR.
+- `DATABASE_URL`: Conexión a Postgres/Supabase.
+- `CLAUDE_API_KEY`: El backend  llama a Claude y genera las respuestas del chatbot. 
+- `OPENAI_API_KEY`: Clave para embeddings.
+- `UPLOAD_OCR_LANG`, `TESSERACT_CMD`, `UPLOAD_OCR_ZOOM`: Ajustes OCR.
 - Variables de chunking/tokens según configuración del proyecto.
 
 Buenas prácticas:
