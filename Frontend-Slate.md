@@ -15,14 +15,23 @@ Entregar una experiencia de chat clara y rápida para consultas de Deluge/Zoho, 
 - Mostrar metadatos de respuesta relevantes (`sources`, estado de sesión, etc.).
 - Mantener el contexto de sesión en cliente cuando el flujo lo requiera (`session_id`).
 - Gestionar estados de UI: cargando, error, respuesta vacía, reconexión.
+- Permitir la carga de nuevo conocimiento (documentos, funciones Deluge, URLs) directamente desde el sidebar.
 
 ## Flujo funcional (alto nivel)
 
 1. El usuario escribe una consulta en la interfaz.
-2. El frontend arma el payload (`message` y opcionalmente `session_id`).
-3. Envía la petición al endpoint `POST /message` del backend.
+2. El frontend obtiene el `authenticated_user_id` del SDK de Catalyst y arma el payload completo.
+3. Envía la petición al endpoint `POST /message` con `message`, `session_id`, `chat_history` y `authenticated_user_id`.
 4. Recibe la respuesta con `botResponse`, `sources`, `has_context`, `session_id` y metadatos.
 5. Renderiza la respuesta en pantalla y actualiza el estado local de sesión.
+
+## Flujo de carga de conocimiento
+
+1. El usuario hace clic en el botón Conocimiento en el sidebar.
+2. Se despliega un menú con tres opciones: subir documento, subir función o subir página web.
+3. Se abre el modal correspondiente según la selección.
+4. Al confirmar, se obtiene el `authenticated_user_id` y se realiza `POST` al endpoint de `fn_ingest_knowledge`.
+5. Mientras procesa, un overlay bloquea la UI con animación. Al completar, se muestra el resultado.
 
 ## Integración con backend
 
@@ -57,6 +66,7 @@ Si el proyecto usa Vite u otro bundler, adaptar el prefijo de variable (`VITE_..
 ## Despliegue
 
 - Puede desplegarse como sitio estático.
+- URL producción: `https://vitabot-wlgzsbsk.onslate.com`.
 - Verificar que el dominio de frontend esté permitido por CORS en el backend.
 - Versionar variables de entorno por ambiente (dev, staging, prod).
 
