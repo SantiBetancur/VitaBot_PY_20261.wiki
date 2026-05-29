@@ -78,7 +78,7 @@ Una vez allí en el chat se le da el prompt para que le ayude en la tarea que us
 
 
 
-<img width="1918" height="325" alt="image" src="https://github.com/user-attachments/assets/25f6a51e-40f7-4dce-a89d-a1120e104cf9" />
+<img width="1700" height="400" alt="image" src="https://github.com/user-attachments/assets/25f6a51e-40f7-4dce-a89d-a1120e104cf9" />
 
 
 
