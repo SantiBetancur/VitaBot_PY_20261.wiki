@@ -104,7 +104,7 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
-<img width="1322" height="210" alt="image" src="https://github.com/user-attachments/assets/e9e9282e-afbf-4a1c-bba5-91fa36b70633" />
+<img width="1322" height="140" alt="image" src="https://github.com/user-attachments/assets/e9e9282e-afbf-4a1c-bba5-91fa36b70633" />
 
 
 
