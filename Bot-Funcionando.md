@@ -128,7 +128,7 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
-<img width="805" height="397" alt="image" src="https://github.com/user-attachments/assets/8a318c09-2e47-40e8-a287-3d1dc80af1f2" />
+<img width="645" height="397" alt="image" src="https://github.com/user-attachments/assets/8a318c09-2e47-40e8-a287-3d1dc80af1f2" />
 
 
 
