@@ -7,7 +7,7 @@ Inicialmente se observa la interfaz del bot, conformada por prompts de sugerenci
 
 
 
-<img width="1617" height="467" alt="image" src="https://github.com/user-attachments/assets/58e0b860-6c23-4171-adc8-0b1c8bd9c12c" />
+<img width="1417" height="467" alt="image" src="https://github.com/user-attachments/assets/58e0b860-6c23-4171-adc8-0b1c8bd9c12c" />
 
 
 
@@ -25,7 +25,7 @@ Inicialmente se observa la interfaz del bot, conformada por prompts de sugerenci
 
 
 
-<img width="800" height="356" alt="image" src="https://github.com/user-attachments/assets/390d31c2-b103-489f-9777-2ba24c1eb49c" />
+<img width="650" height="356" alt="image" src="https://github.com/user-attachments/assets/390d31c2-b103-489f-9777-2ba24c1eb49c" />
 
 
 
