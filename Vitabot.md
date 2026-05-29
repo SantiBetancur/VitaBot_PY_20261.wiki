@@ -3,7 +3,7 @@
 ## Frontend
 
 
--Inicialmente se observa la interfaz del bot, conformada por prompts de sugerencia, boton de conocimiento en el cual se observa que se pueden subir documentos, páginas web y funciones; Tambien esta el boton de nueva conversación y el historial. 
+Inicialmente se observa la interfaz del bot, conformada por prompts de sugerencia, boton de conocimiento en el cual se observa que se pueden subir documentos, páginas web y funciones; Tambien esta el boton de nueva conversación y el historial. 
 
 
 
@@ -42,7 +42,7 @@
 ## Autenticación 
 
 
--Para realizar la autenticación se da click en el siguiente boton:
+Para realizar la autenticación se da click en el siguiente boton:
 
 
 
@@ -72,7 +72,7 @@
 
 
 
--Una vez allí en el chat se le da el prompt para que le ayude en la tarea que usted necesite, tal como se observara a continuación:
+Una vez allí en el chat se le da el prompt para que le ayude en la tarea que usted necesite, tal como se observara a continuación:
 
 
 
@@ -85,7 +85,7 @@
 
 
 
--Una vez procesado el prompt se devolvera una respuesta en la cual se da un contexto inicial, una sintaxis básica, ejemplos y las fuentes desde las cuales se origino dicha respuesta. 
+Una vez procesado el prompt se devolvera una respuesta en la cual se da un contexto inicial, una sintaxis básica, ejemplos y las fuentes desde las cuales se origino dicha respuesta. 
 
 
 
