@@ -3,7 +3,7 @@
 ## Frontend
 
 
-Inicialmente se observa la interfaz del bot, conformada por prompts de sugerencia, boton de conocimiento en el cual se observa que se pueden subir documentos, páginas web y funciones; Tambien esta el boton de nueva conversación y el historial. 
+Inicialmente se observa la interfaz del bot, conformada por prompts de sugerencia, botón de conocimiento en el cual se observa que se pueden subir documentos, páginas web y funciones; Tambien esta el botón de nueva conversación y el historial. 
 
 
 
@@ -42,7 +42,7 @@ Inicialmente se observa la interfaz del bot, conformada por prompts de sugerenci
 ## Autenticación 
 
 
-Para realizar la autenticación se da click en el siguiente boton:
+Para realizar la autenticación se da click en el siguiente botón:
 
 
 
@@ -51,7 +51,7 @@ Para realizar la autenticación se da click en el siguiente boton:
 
 
 
--Se abrira la siguiente pestaña en la cual se podra hacer el inisio de sesión o en su defecto el registro correspondiente:
+-Se abrirá la siguiente pestaña en la cual se podra hacer el inicio de sesión o en su defecto el registro correspondiente:
 
 
 
@@ -59,7 +59,7 @@ Para realizar la autenticación se da click en el siguiente boton:
 
 
 
--Una vez registrados le llegara un correo de confirmación a su correo electrónico con el cual realizo el respectivo registro:
+-Una vez registrados le llegará un correo de confirmación a su correo electrónico con el cual realizo el respectivo registro:
 
 
 
@@ -133,7 +133,7 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
--Caso de uso específico: Tener en cuenta que vitabot esta hecho para dar respuesta a su prompt en relación a su base de conocimiento la cual es esperta en deluge, tener en cuenta que si al ingresar un prompt no ha subido el contexto a la base de conocimiento o pregunta algo distinto a deluge el bot le devolvera un mensaje de que no no tiene informacion sobre ello y por ende no puede dar una respuesta.
+-Caso de uso específico: Tener en cuenta que vitabot esta hecho para dar respuesta a su prompt en relación a su base de conocimiento la cual es experta en deluge, tener en cuenta que si al ingresar un prompt no ha subido el contexto a la base de conocimiento o pregunta algo distinto a deluge el bot le devolverá un mensaje de que no tiene informacion sobre ello y por ende no puede dar una respuesta.
 
 
 
