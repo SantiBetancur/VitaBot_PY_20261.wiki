@@ -2,7 +2,7 @@
 
 ## Frontend
 
-<img width="1617" height="967" alt="image" src="https://github.com/user-attachments/assets/58e0b860-6c23-4171-adc8-0b1c8bd9c12c" />
+<img width="1617" height="667" alt="image" src="https://github.com/user-attachments/assets/58e0b860-6c23-4171-adc8-0b1c8bd9c12c" />
 
 
 Inicialmente se observa la interfaz del bot, conformada por prompts de sugerencia, boton de conocimiento en el cual se observa que se pueden subir documentos, páginas web y funciones; Tambien esta el boton de nueva conversación y el historial. 
