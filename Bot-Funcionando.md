@@ -7,7 +7,7 @@ Inicialmente se observa la interfaz del bot, conformada por prompts de sugerenci
 
 
 
-<img width="1617" height="667" alt="image" src="https://github.com/user-attachments/assets/58e0b860-6c23-4171-adc8-0b1c8bd9c12c" />
+<img width="1617" height="467" alt="image" src="https://github.com/user-attachments/assets/58e0b860-6c23-4171-adc8-0b1c8bd9c12c" />
 
 
 
