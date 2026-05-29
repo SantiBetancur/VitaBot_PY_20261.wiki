@@ -63,7 +63,7 @@ Para realizar la autenticación se da click en el siguiente boton:
 
 
 
-<img width="558" height="580" alt="image" src="https://github.com/user-attachments/assets/fd7d2d5a-ba0c-4828-a6de-8ddda8aa7648" />
+<img width="558" height="390" alt="image" src="https://github.com/user-attachments/assets/fd7d2d5a-ba0c-4828-a6de-8ddda8aa7648" />
 
 
 
