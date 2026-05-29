@@ -93,7 +93,7 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
-<img width="1337" height="578" alt="image" src="https://github.com/user-attachments/assets/3d504ead-612f-435d-b7d1-1eb98c785ea1" />
+<img width="1337" height="358" alt="image" src="https://github.com/user-attachments/assets/3d504ead-612f-435d-b7d1-1eb98c785ea1" />
 
 
 
@@ -111,12 +111,12 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
-<img width="1403" height="612" alt="image" src="https://github.com/user-attachments/assets/6dfbc6bc-d4f8-414b-85e4-e961cac2947c" />
+<img width="1403" height="412" alt="image" src="https://github.com/user-attachments/assets/6dfbc6bc-d4f8-414b-85e4-e961cac2947c" />
 
 
 
 
-<img width="1415" height="727" alt="image" src="https://github.com/user-attachments/assets/56af7760-2178-407c-ae48-9a59aa6b4319" />
+<img width="1415" height="527" alt="image" src="https://github.com/user-attachments/assets/56af7760-2178-407c-ae48-9a59aa6b4319" />
 
 
 
@@ -126,7 +126,7 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
-<img width="805" height="697" alt="image" src="https://github.com/user-attachments/assets/8a318c09-2e47-40e8-a287-3d1dc80af1f2" />
+<img width="805" height="497" alt="image" src="https://github.com/user-attachments/assets/8a318c09-2e47-40e8-a287-3d1dc80af1f2" />
 
 
 
@@ -140,7 +140,7 @@ Una vez procesado el prompt se devolvera una respuesta en la cual se da un conte
 
 
 
-<img width="962" height="687" alt="image" src="https://github.com/user-attachments/assets/9b5df03f-0f79-44fd-abfb-4e01ceb82b96" />
+<img width="962" height="487" alt="image" src="https://github.com/user-attachments/assets/9b5df03f-0f79-44fd-abfb-4e01ceb82b96" />
 
 
 
