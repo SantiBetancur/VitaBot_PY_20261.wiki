@@ -16,7 +16,7 @@ Inicialmente se observa la interfaz del bot, conformada por prompts de sugerenci
 
 
 
-<img width="272" height="382" alt="image" src="https://github.com/user-attachments/assets/41e5236f-7729-4a1a-87d3-1c0c75af781e" />
+<img width="272" height="282" alt="image" src="https://github.com/user-attachments/assets/41e5236f-7729-4a1a-87d3-1c0c75af781e" />
 
 
 
@@ -55,7 +55,7 @@ Para realizar la autenticación se da click en el siguiente botón:
 
 
 
-<img width="558" height="390" alt="image" src="https://github.com/user-attachments/assets/fd7d2d5a-ba0c-4828-a6de-8ddda8aa7648" />
+<img width="558" height="290" alt="image" src="https://github.com/user-attachments/assets/fd7d2d5a-ba0c-4828-a6de-8ddda8aa7648" />
 
 
 
