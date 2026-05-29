@@ -15,6 +15,7 @@ Entregar una experiencia de chat clara y rápida para consultas de Deluge/Zoho, 
 - Mostrar metadatos de respuesta relevantes (`sources`, estado de sesión, etc.).
 - Mantener el contexto de sesión en cliente cuando el flujo lo requiera (`session_id`).
 - Gestionar estados de UI: cargando, error, respuesta vacía, reconexión.
+- Mostrar mensajes de error descriptivos y accionables ante fallos de red o API.  
 - Permitir la carga de nuevo conocimiento (documentos, funciones Deluge, URLs) directamente desde el sidebar.
 
 ## Flujo funcional (alto nivel)
@@ -62,6 +63,7 @@ Si el proyecto usa Vite u otro bundler, adaptar el prefijo de variable (`VITE_..
 - Distinguir claramente entre respuestas con contexto (`has_context=true`) y sin contexto.
 - Mostrar `sources` cuando existan para dar trazabilidad al usuario.
 - Comunicar errores de red/API con mensaje accionable (no solo "error").
+- El caché de historial de chat está activado para mejorar la continuidad de sesión.
 
 ## Despliegue
 
